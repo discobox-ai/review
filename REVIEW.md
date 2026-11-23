@@ -89,3 +89,10 @@
   the binary embeds, and `TestTheEmbedIsTheSkill` fails when they differ.
   Keep a `metadata:` block out of the skill's frontmatter; `skill` writes
   its own there to stamp the version.
+
+- The `discobox-review` skill writes no review card, but keeps clearing a
+  card signed `by card` before round 1 and keeps `card` a reserved reviewer
+  name. Earlier versions of the skill left such cards in reviews, and one
+  left behind goes stale as soon as the tree moves, so the window opens on a
+  wrong summary and core with no warning. The reserved name is what tells
+  those cards from one a person wrote.
