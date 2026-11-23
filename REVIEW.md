@@ -83,3 +83,9 @@
 - Disable `core.autocrlf` explicitly in byte-exact patch application tests.
   Windows or a user's global Git configuration can otherwise convert output
   to CRLF even though the canonical patch correctly preserves LF bytes.
+
+- Edit the discobox-review skill in `.agents/skills/discobox-review/SKILL.md`,
+  then run `go tool task generate`: `internal/skill/SKILL.md` is the copy
+  the binary embeds, and `TestTheEmbedIsTheSkill` fails when they differ.
+  Keep a `metadata:` block out of the skill's frontmatter; `skill` writes
+  its own there to stamp the version.
