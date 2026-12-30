@@ -12,9 +12,9 @@ Follow `template.md` and the `repostd` skill.
 
 ## Index
 
-<!-- repostd:adr-index -->
-| ADR | Title | Status |
-|---|---|---|
-| [26-10-21-407](26-10-21-407-keep-the-review-card-in-the-review-file.md) | Keep the review card in the review file, and write version 3 only when there is one | Accepted |
-| [26-11-04-506](26-11-04-506-derive-approval-identities-before-adding-display-context.md) | Derive approval identities before adding display context | Accepted |
-<!-- /repostd:adr-index -->
+The index is printed from the ADR files, never kept in a file:
+`repocheck adr` (`go tool repocheck adr` in a Go repo) prints every ADR's ID,
+title and status, and `repocheck adr -status proposed` only those whose
+status starts so. Never add an index table or a list of ADRs here: every
+ADR pull request would add a line to it, and each one merged would leave
+every other open one conflicting.
